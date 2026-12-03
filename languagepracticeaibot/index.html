@@ -600,5 +600,27 @@
     </small>
   </footer>
 
+  <!-- Invitation banner: links shared from the app carry ?ref=<invite code> (LPAI src/share.ts, 2026-12-03). The bot
+       button opens Telegram with start=c<code> (the referral is recorded); in the iPhone app the code is typed in
+       "Who invited you?". TODO: App Store button once the app is published. -->
+  <script>
+    (function () {
+      var code = (new URLSearchParams(location.search).get('ref') || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+      if (!/^[A-HJ-KM-NP-Z2-9]{6}$/.test(code)) return;
+      var es = (navigator.language || '').toLowerCase().indexOf('es') === 0;
+      var box = document.createElement('div');
+      box.style.cssText = 'position:sticky;top:0;z-index:1000;background:#0a7cff;color:#fff;padding:14px 16px;text-align:center;font-family:system-ui,sans-serif;font-size:16px;line-height:1.5';
+      var bot = 'https://t.me/LanguagePracticeAIBot?start=c' + code;
+      box.innerHTML = (es
+        ? '<strong>Te invitaron a Language Practice AI.</strong> Tu código de invitación: <strong style="letter-spacing:2px">' + code + '</strong><br>'
+          + '<a href="' + bot + '" style="display:inline-block;margin-top:8px;background:#fff;color:#0a7cff;font-weight:700;padding:8px 16px;border-radius:20px;text-decoration:none">Empezar en Telegram</a>'
+          + '<br><small>En la app de iPhone, escribí el código en Cuenta &gt; ¿Te invitó alguien?</small>'
+        : '<strong>You were invited to Language Practice AI.</strong> Your invite code: <strong style="letter-spacing:2px">' + code + '</strong><br>'
+          + '<a href="' + bot + '" style="display:inline-block;margin-top:8px;background:#fff;color:#0a7cff;font-weight:700;padding:8px 16px;border-radius:20px;text-decoration:none">Start on Telegram</a>'
+          + '<br><small>In the iPhone app, type the code in Account &gt; Who invited you?</small>');
+      document.body.insertBefore(box, document.body.firstChild);
+    })();
+  </script>
+
 </body>
 </html>
