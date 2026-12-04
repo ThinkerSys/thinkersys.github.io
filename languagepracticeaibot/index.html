@@ -111,6 +111,23 @@
     }
     .btn-telegram:hover { background: #1c8bbf; color: #fff; text-decoration: none; }
     .btn-telegram i { font-size: 22px; }
+    .btn-appstore {
+      background: #000;
+      color: #fff;
+      padding: 16px 32px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 18px;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      border: 1px solid rgba(255,255,255,0.35);
+      transition: background 0.2s;
+    }
+    .btn-appstore:hover { background: #222; color: #fff; text-decoration: none; }
+    .btn-appstore i { font-size: 24px; }
+    .final-cta .cta-row { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
     .btn-secondary-cta {
       color: #fff;
       padding: 16px 32px;
@@ -361,6 +378,7 @@
         <a href="#features" class="nav-link">Features</a>
         <a href="#pricing" class="nav-link">Pricing</a>
         <a href="https://t.me/LanguagePracticeAIBot" class="nav-link" target="_blank" rel="noopener">Open in Telegram</a>
+        <a href="https://apps.apple.com/app/id6840468365" class="nav-link" target="_blank" rel="noopener">iPhone app</a>
       </nav>
     </div>
   </header>
@@ -370,13 +388,16 @@
     <img src="images/Bot_landscape.jpg" alt="Language Practice AI mascot — a friendly robot holding a microphone, with the Greek, German, Italian, Japanese, Spanish, and US flags on its chest and greetings in all six languages" class="mascot">
     <h1>Practice languages by <span class="accent">speaking</span>,<br>not just typing.</h1>
     <p class="lead">
-      A Telegram tutor that replies with text + audio AND a separate voice clip
+      A tutor on Telegram and on iPhone that replies with text + audio AND a separate voice clip
       pronouncing each target-language phrase in a native voice — so you can
       compare your accent against the correct one, on every single reply.
     </p>
     <div class="cta-row">
       <a href="https://t.me/LanguagePracticeAIBot?start=refweb" class="btn-telegram" target="_blank" rel="noopener">
         <i class="fa fa-telegram"></i> Open in Telegram
+      </a>
+      <a href="https://apps.apple.com/app/id6840468365" class="btn-appstore" target="_blank" rel="noopener">
+        <i class="fa fa-apple"></i> Download on the App Store
       </a>
       <a href="#how" class="btn-secondary-cta">How it works</a>
     </div>
@@ -385,7 +406,7 @@
   <!-- HOW IT WORKS -->
   <section id="how">
     <h2>How it works</h2>
-    <p class="section-lead">Three steps, no signup, no credit card. Telegram is the only thing you need.</p>
+    <p class="section-lead">Three steps, no signup, no credit card. All you need is Telegram or an iPhone.</p>
     <div class="how-grid">
       <div class="how-step">
         <div class="num">1</div>
@@ -580,16 +601,21 @@
   <!-- FINAL CTA -->
   <section class="final-cta">
     <h2>Ready to actually speak it?</h2>
-    <p class="section-lead" style="color: #ccc;">7-day free trial. No credit card. Open in Telegram and send your first message.</p>
-    <a href="https://t.me/LanguagePracticeAIBot?start=refweb" class="btn-telegram" target="_blank" rel="noopener">
-      <i class="fa fa-telegram"></i> Open in Telegram
-    </a>
+    <p class="section-lead" style="color: #ccc;">7-day free trial. No credit card. Open it in Telegram or get the iPhone app, and say your first words.</p>
+    <div class="cta-row">
+      <a href="https://t.me/LanguagePracticeAIBot?start=refweb" class="btn-telegram" target="_blank" rel="noopener">
+        <i class="fa fa-telegram"></i> Open in Telegram
+      </a>
+      <a href="https://apps.apple.com/app/id6840468365" class="btn-appstore" target="_blank" rel="noopener">
+        <i class="fa fa-apple"></i> Download on the App Store
+      </a>
+    </div>
   </section>
 
   <footer class="lpai-footer">
     Built by <a href="https://www.thinkersys.com">ThinkerSys</a> — Thinking systems with AI.
     <br>
-    <small>&copy; ThinkerSys. Telegram and the Telegram logo are trademarks of Telegram Messenger LLP.</small>
+    <small>&copy; ThinkerSys. Telegram and the Telegram logo are trademarks of Telegram Messenger LLP. Apple, iPhone and App Store are trademarks of Apple Inc.</small>
     <br><br>
     <small style="display: block; max-width: 720px; margin: 0 auto; line-height: 1.5;">
       <strong>Terms:</strong> Volunteer-run side project. Service may be paused or discontinued at any time (funding, sustainability, maintainer availability). Pricing may change with reasonable notice. No SLA. Your learning data is used only to provide the service. Voice messages are transcribed for the bot to respond; audio is not stored beyond the active session. AI content may occasionally be inaccurate. Star purchases are managed by Telegram under their payment terms. Full terms: <a href="./terms.html">Terms of Service</a> · <a href="./privacy.html">Privacy Policy</a>.
@@ -602,7 +628,7 @@
 
   <!-- Invitation banner: links shared from the app carry ?ref=<invite code> (LPAI src/share.ts, 2026-12-03). The bot
        button opens Telegram with start=c<code> (the referral is recorded); in the iPhone app the code is typed in
-       "Who invited you?". TODO: App Store button once the app is published. -->
+       "Who invited you?" (App Store button added 2026-12, once the app was published). -->
   <script>
     (function () {
       var code = (new URLSearchParams(location.search).get('ref') || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
@@ -611,12 +637,16 @@
       var box = document.createElement('div');
       box.style.cssText = 'position:sticky;top:0;z-index:1000;background:#0a7cff;color:#fff;padding:14px 16px;text-align:center;font-family:system-ui,sans-serif;font-size:16px;line-height:1.5';
       var bot = 'https://t.me/LanguagePracticeAIBot?start=c' + code;
+      var app = 'https://apps.apple.com/app/id6840468365';
+      var btn2 = 'display:inline-block;margin:8px 0 0 8px;background:#000;color:#fff;font-weight:700;padding:8px 16px;border-radius:20px;text-decoration:none';
       box.innerHTML = (es
         ? '<strong>Te invitaron a Language Practice AI.</strong> Tu código de invitación: <strong style="letter-spacing:2px">' + code + '</strong><br>'
           + '<a href="' + bot + '" style="display:inline-block;margin-top:8px;background:#fff;color:#0a7cff;font-weight:700;padding:8px 16px;border-radius:20px;text-decoration:none">Empezar en Telegram</a>'
+          + '<a href="' + app + '" style="' + btn2 + '">App de iPhone</a>'
           + '<br><small>En la app de iPhone, escribí el código en Cuenta &gt; ¿Te invitó alguien?</small>'
         : '<strong>You were invited to Language Practice AI.</strong> Your invite code: <strong style="letter-spacing:2px">' + code + '</strong><br>'
           + '<a href="' + bot + '" style="display:inline-block;margin-top:8px;background:#fff;color:#0a7cff;font-weight:700;padding:8px 16px;border-radius:20px;text-decoration:none">Start on Telegram</a>'
+          + '<a href="' + app + '" style="' + btn2 + '">iPhone app</a>'
           + '<br><small>In the iPhone app, type the code in Account &gt; Who invited you?</small>');
       document.body.insertBefore(box, document.body.firstChild);
     })();
