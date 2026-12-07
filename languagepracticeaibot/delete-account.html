@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Delete your account — Language Practice AI | ThinkerSys</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Delete your Language Practice AI account (iPhone app, Android app or Telegram bot) and its data.">
+  <link href="../img/ThinkersysLogo.black.png" rel="icon">
+  <link href="https://fonts.googleapis.com/css?family=Open+Sans:400,700|Montserrat:500,700" rel="stylesheet">
+  <style>
+    body { font-family: 'Open Sans', sans-serif; color: #333; margin: 0; line-height: 1.6; }
+    header { background: #1a1a2e; padding: 18px 24px; }
+    header a { color: #fff; text-decoration: none; font-family: 'Montserrat', sans-serif; font-weight: 700; }
+    main { max-width: 720px; margin: 0 auto; padding: 32px 24px 64px; }
+    h1, h2 { font-family: 'Montserrat', sans-serif; font-weight: 500; color: #1a1a2e; }
+    h1 { font-size: 30px; margin-bottom: 4px; }
+    h2 { font-size: 20px; margin-top: 32px; }
+    .lang { margin: 12px 0 20px; font-size: 14px; }
+    .lang a { margin-right: 6px; cursor: pointer; }
+    .lang a.on { font-weight: 700; color: #1a1a2e; text-decoration: none; }
+    li { margin-bottom: 6px; }
+    .box { border: 1px solid #ddd; border-radius: 12px; padding: 18px 20px; margin: 18px 0; }
+    .confirm { display: flex; gap: 10px; align-items: flex-start; font-weight: 700; }
+    .confirm input { width: 20px; height: 20px; margin-top: 3px; flex: none; }
+    .buttons { display: flex; flex-direction: column; gap: 12px; margin-top: 16px; max-width: 320px; }
+    .buttons[aria-disabled="true"] { opacity: .35; pointer-events: none; }
+    button.apple, a.tg { display: block; text-align: center; border-radius: 6px; padding: 11px 14px; font-size: 15px;
+      font-family: inherit; cursor: pointer; text-decoration: none; border: 0; }
+    button.apple { background: #000; color: #fff; }
+    a.tg { background: #2aabee; color: #fff; }
+    #msg { margin-top: 16px; padding: 12px 14px; border-radius: 8px; display: none; }
+    #msg.ok { display: block; background: #e7f6ec; color: #1b5e20; }
+    #msg.err { display: block; background: #fdecea; color: #8a1c1c; }
+    .muted { color: #777; font-size: 14px; }
+    footer { text-align: center; color: #777; font-size: 13px; padding: 24px; }
+    a { color: #2a6fdb; }
+    [dir="rtl"] .confirm, [dir="rtl"] .buttons { direction: rtl; }
+  </style>
+</head>
+<body>
+<header><a href="./">Language Practice AI</a> <span style="color:#aaa">by <a href="https://www.thinkersys.com" style="font-weight:500">ThinkerSys</a></span></header>
+<main id="main">
+  <h1 data-t="title"></h1>
+  <p class="lang" id="langs"></p>
+  <p data-t="intro"></p>
+
+  <h2 data-t="appTitle"></h2>
+  <p data-t="app"></p>
+
+  <h2 data-t="webTitle"></h2>
+  <div class="box">
+    <label class="confirm"><input type="checkbox" id="agree"> <span data-t="agree"></span></label>
+    <div class="buttons" id="buttons" aria-disabled="true">
+      <div id="gbtn"></div>
+      <button class="apple" id="abtn" type="button" data-t="apple"></button>
+      <a class="tg" id="tbtn" href="https://t.me/LanguagePracticeAIBot?start=deleteaccount" target="_blank" rel="noopener" data-t="telegram"></a>
+    </div>
+    <div id="msg" role="status"></div>
+  </div>
+  <p class="muted" data-t="safe"></p>
+
+  <h2 data-t="whatTitle"></h2>
+  <ul><li data-t="what1"></li><li data-t="what2"></li><li data-t="what3"></li></ul>
+
+  <h2 data-t="subTitle"></h2>
+  <p data-t="sub"></p>
+
+  <h2 data-t="helpTitle"></h2>
+  <p><span data-t="help"></span> <a href="mailto:languagepracticeai@thinkersys.com">languagepracticeai@thinkersys.com</a> · <a href="./privacy.html" data-t="privacy"></a></p>
+</main>
+<footer>&copy; 2026 THINKERSYS LLC · <a href="./">Language Practice AI</a> · <a href="./terms.html">Terms</a> · <a href="./privacy.html">Privacy</a></footer>
+
+<script>
+const API = 'https://us-central1-language-practice-ai-bot.cloudfunctions.net/apiV1';
+const GOOGLE_CLIENT_ID = '520823699710-g4s73do1v2qp1nqjrq8v1galcugrhj26.apps.googleusercontent.com';
+const APPLE_SERVICES_ID = 'com.thinkersys.languagepractice.web';
+const RETURN_URL = 'https://www.thinkersys.com/languagepracticeaibot/delete-account.html';
+
+const T = {
+  en: { name: 'English',
+    title: 'Delete your account',
+    intro: 'You can delete your Language Practice AI account and its data at any time: the iPhone app, the Android app and the Telegram bot @LanguagePracticeAIBot. Deleting is immediate and can\'t be undone.',
+    appTitle: 'In the app or the bot',
+    app: 'iPhone and Android app: Account > Delete account. Telegram bot: send /deleteaccount.',
+    webTitle: 'Here, without the app',
+    agree: 'I understand that my account, my progress and my settings will be deleted for good.',
+    google: 'Delete with Google (Android app)',
+    apple: 'Delete with Apple (iPhone app)',
+    telegram: 'Delete in Telegram (bot)',
+    safe: 'To protect you, nobody can delete someone else\'s account: you sign in with the account you used in the app (Google or Apple), and only that account is deleted. For the Telegram bot, the button opens the bot and asks you to confirm there. We never see your Google or Apple password.',
+    whatTitle: 'What is deleted and what is kept',
+    what1: 'Deleted at once: your profile, lessons, progress, conversations, settings, reports and every sign-in session.',
+    what2: 'Kept: an anonymous statistics record with no name or account identifier (days created and deleted, languages, how far you got), and a one-way code of your sign-in with your free-trial start date, so a new account does not start a second free trial. Payment records stay with Apple, Google or Telegram.',
+    what3: 'Details: see section 4 of the privacy policy.',
+    subTitle: 'Subscriptions',
+    sub: 'Deleting the account does not cancel a subscription. Cancel it in the App Store (iPhone Settings > your name > Subscriptions) or in Google Play (Play Store > Profile > Payments & subscriptions).',
+    helpTitle: 'Help',
+    help: 'Questions about your data:',
+    privacy: 'Privacy policy',
+    busy: 'Deleting...',
+    done: 'Your account has been deleted. Thank you for practicing with us.',
+    none: 'There is no Language Practice AI account for this sign-in. If you used another Google or Apple account, or the Telegram bot, try that one.',
+    expired: 'This page was open for too long. Try again.',
+    bad: 'The sign-in could not be checked. Try again.',
+    slow: 'Too many attempts. Wait an hour and try again.',
+    fail: 'Something went wrong. Try again later.' },
+  es: { name: 'Español',
+    title: 'Eliminar tu cuenta',
+    intro: 'Podés eliminar tu cuenta de Language Practice AI y sus datos cuando quieras: la app de iPhone, la app de Android y el bot de Telegram @LanguagePracticeAIBot. La eliminación es inmediata y no se puede deshacer.',
+    appTitle: 'En la app o en el bot',
+    app: 'App de iPhone y Android: Account > Delete account. Bot de Telegram: enviá /deleteaccount.',
+    webTitle: 'Acá, sin la app',
+    agree: 'Entiendo que mi cuenta, mi progreso y mi configuración se eliminan para siempre.',
+    google: 'Eliminar con Google (app de Android)',
+    apple: 'Eliminar con Apple (app de iPhone)',
+    telegram: 'Eliminar en Telegram (bot)',
+    safe: 'Para protegerte, nadie puede eliminar la cuenta de otra persona: iniciás sesión con la cuenta que usaste en la app (Google o Apple) y solo se elimina esa cuenta. Para el bot de Telegram, el botón abre el bot y te pide confirmar ahí. Nunca vemos tu contraseña de Google ni de Apple.',
+    whatTitle: 'Qué se elimina y qué se conserva',
+    what1: 'Se elimina en el momento: tu perfil, lecciones, progreso, conversaciones, configuración, reportes y todas las sesiones iniciadas.',
+    what2: 'Se conserva: un registro estadístico anónimo sin nombre ni identificador de cuenta (días de creación y eliminación, idiomas, hasta dónde llegaste) y un código de un solo sentido de tu inicio de sesión con la fecha de inicio de tu prueba gratis, para que una cuenta nueva no empiece una segunda prueba gratis. Los registros de pago quedan en Apple, Google o Telegram.',
+    what3: 'Detalles: sección 4 de la política de privacidad.',
+    subTitle: 'Suscripciones',
+    sub: 'Eliminar la cuenta no cancela la suscripción. Cancelala en el App Store (Ajustes del iPhone > tu nombre > Suscripciones) o en Google Play (Play Store > Perfil > Pagos y suscripciones).',
+    helpTitle: 'Ayuda',
+    help: 'Preguntas sobre tus datos:',
+    privacy: 'Política de privacidad',
+    busy: 'Eliminando...',
+    done: 'Tu cuenta fue eliminada. Gracias por practicar con nosotros.',
+    none: 'No hay ninguna cuenta de Language Practice AI para este inicio de sesión. Si usaste otra cuenta de Google o Apple, o el bot de Telegram, probá con esa.',
+    expired: 'La página estuvo abierta demasiado tiempo. Probá de nuevo.',
+    bad: 'No se pudo verificar el inicio de sesión. Probá de nuevo.',
+    slow: 'Demasiados intentos. Esperá una hora y probá de nuevo.',
+    fail: 'Algo salió mal. Probá más tarde.' },
+  pt: { name: 'Português',
+    title: 'Excluir sua conta',
+    intro: 'Você pode excluir sua conta do Language Practice AI e seus dados a qualquer momento: o app para iPhone, o app para Android e o bot do Telegram @LanguagePracticeAIBot. A exclusão é imediata e não pode ser desfeita.',
+    appTitle: 'No app ou no bot',
+    app: 'App para iPhone e Android: Account > Delete account. Bot do Telegram: envie /deleteaccount.',
+    webTitle: 'Aqui, sem o app',
+    agree: 'Entendo que minha conta, meu progresso e minhas configurações serão excluídos para sempre.',
+    google: 'Excluir com Google (app Android)',
+    apple: 'Excluir com Apple (app iPhone)',
+    telegram: 'Excluir no Telegram (bot)',
+    safe: 'Para proteger você, ninguém pode excluir a conta de outra pessoa: você entra com a conta que usou no app (Google ou Apple) e só essa conta é excluída. Para o bot do Telegram, o botão abre o bot e pede a confirmação lá. Nunca vemos sua senha do Google ou da Apple.',
+    whatTitle: 'O que é excluído e o que é mantido',
+    what1: 'Excluído na hora: seu perfil, lições, progresso, conversas, configurações, relatos e todas as sessões abertas.',
+    what2: 'Mantido: um registro estatístico anônimo, sem nome nem identificador da conta (dias de criação e exclusão, idiomas, até onde você chegou), e um código de mão única do seu login com a data de início do teste grátis, para que uma conta nova não comece um segundo teste grátis. Os registros de pagamento ficam com a Apple, o Google ou o Telegram.',
+    what3: 'Detalhes: seção 4 da política de privacidade.',
+    subTitle: 'Assinaturas',
+    sub: 'Excluir a conta não cancela a assinatura. Cancele na App Store (Ajustes do iPhone > seu nome > Assinaturas) ou no Google Play (Play Store > Perfil > Pagamentos e assinaturas).',
+    helpTitle: 'Ajuda',
+    help: 'Dúvidas sobre seus dados:',
+    privacy: 'Política de privacidade',
+    busy: 'Excluindo...',
+    done: 'Sua conta foi excluída. Obrigado por praticar conosco.',
+    none: 'Não há conta do Language Practice AI para este login. Se você usou outra conta Google ou Apple, ou o bot do Telegram, tente com ela.',
+    expired: 'A página ficou aberta por muito tempo. Tente de novo.',
+    bad: 'Não foi possível verificar o login. Tente de novo.',
+    slow: 'Tentativas demais. Espere uma hora e tente de novo.',
+    fail: 'Algo deu errado. Tente mais tarde.' },
+  ar: { name: 'العربية', rtl: true,
+    title: 'حذف حسابك',
+    intro: 'يمكنك حذف حسابك في Language Practice AI وبياناته في أي وقت: تطبيق iPhone وتطبيق Android وبوت تيليجرام @LanguagePracticeAIBot. الحذف فوري ولا يمكن التراجع عنه.',
+    appTitle: 'في التطبيق أو البوت',
+    app: 'تطبيق iPhone وAndroid: Account > Delete account. بوت تيليجرام: أرسل /deleteaccount.',
+    webTitle: 'هنا، بدون التطبيق',
+    agree: 'أفهم أن حسابي وتقدّمي وإعداداتي ستُحذف نهائيًا.',
+    google: 'الحذف باستخدام Google (تطبيق Android)',
+    apple: 'الحذف باستخدام Apple (تطبيق iPhone)',
+    telegram: 'الحذف في تيليجرام (البوت)',
+    safe: 'لحمايتك، لا يمكن لأحد حذف حساب شخص آخر: تسجّل الدخول بالحساب الذي استخدمته في التطبيق (Google أو Apple)، ولا يُحذف إلا ذلك الحساب. بالنسبة لبوت تيليجرام، يفتح الزر البوت ويطلب منك التأكيد هناك. لا نرى أبدًا كلمة مرور Google أو Apple الخاصة بك.',
+    whatTitle: 'ما الذي يُحذف وما الذي يُحتفظ به',
+    what1: 'يُحذف فورًا: ملفك الشخصي ودروسك وتقدّمك ومحادثاتك وإعداداتك وبلاغاتك وكل جلسات تسجيل الدخول.',
+    what2: 'يُحتفظ به: سجل إحصائي مجهول الهوية بلا اسم ولا معرّف حساب (يوما الإنشاء والحذف، اللغات، المدى الذي وصلت إليه)، ورمز أحادي الاتجاه لتسجيل دخولك مع تاريخ بدء تجربتك المجانية، حتى لا يبدأ حساب جديد تجربة مجانية ثانية. تبقى سجلات الدفع لدى Apple أو Google أو تيليجرام.',
+    what3: 'التفاصيل: القسم 4 من سياسة الخصوصية.',
+    subTitle: 'الاشتراكات',
+    sub: 'حذف الحساب لا يلغي الاشتراك. ألغِه في App Store (إعدادات iPhone > اسمك > الاشتراكات) أو في Google Play (متجر Play > الملف الشخصي > الدفعات والاشتراكات).',
+    helpTitle: 'المساعدة',
+    help: 'أسئلة حول بياناتك:',
+    privacy: 'سياسة الخصوصية',
+    busy: 'جارٍ الحذف...',
+    done: 'تم حذف حسابك. شكرًا لتدرّبك معنا.',
+    none: 'لا يوجد حساب Language Practice AI لتسجيل الدخول هذا. إذا استخدمت حساب Google أو Apple آخر، أو بوت تيليجرام، فجرّبه.',
+    expired: 'ظلت الصفحة مفتوحة لفترة طويلة. حاول مرة أخرى.',
+    bad: 'تعذّر التحقق من تسجيل الدخول. حاول مرة أخرى.',
+    slow: 'محاولات كثيرة جدًا. انتظر ساعة ثم حاول مرة أخرى.',
+    fail: 'حدث خطأ ما. حاول لاحقًا.' },
+  it: { name: 'Italiano',
+    title: 'Elimina il tuo account',
+    intro: 'Puoi eliminare il tuo account di Language Practice AI e i suoi dati in qualsiasi momento: l\'app per iPhone, l\'app per Android e il bot di Telegram @LanguagePracticeAIBot. L\'eliminazione è immediata e non si può annullare.',
+    appTitle: 'Nell\'app o nel bot',
+    app: 'App per iPhone e Android: Account > Delete account. Bot di Telegram: invia /deleteaccount.',
+    webTitle: 'Qui, senza l\'app',
+    agree: 'Capisco che il mio account, i miei progressi e le mie impostazioni verranno eliminati per sempre.',
+    google: 'Elimina con Google (app Android)',
+    apple: 'Elimina con Apple (app iPhone)',
+    telegram: 'Elimina su Telegram (bot)',
+    safe: 'Per proteggerti, nessuno può eliminare l\'account di un\'altra persona: accedi con l\'account che hai usato nell\'app (Google o Apple) e viene eliminato solo quell\'account. Per il bot di Telegram, il pulsante apre il bot e ti chiede di confermare lì. Non vediamo mai la tua password di Google o di Apple.',
+    whatTitle: 'Cosa viene eliminato e cosa viene conservato',
+    what1: 'Eliminati subito: il tuo profilo, le lezioni, i progressi, le conversazioni, le impostazioni, le segnalazioni e tutte le sessioni di accesso.',
+    what2: 'Conservati: un record statistico anonimo senza nome né identificativo dell\'account (giorni di creazione ed eliminazione, lingue, fin dove sei arrivato) e un codice a senso unico del tuo accesso con la data di inizio della prova gratuita, così un nuovo account non inizia una seconda prova gratuita. I dati di pagamento restano presso Apple, Google o Telegram.',
+    what3: 'Dettagli: sezione 4 dell\'informativa sulla privacy.',
+    subTitle: 'Abbonamenti',
+    sub: 'Eliminare l\'account non annulla l\'abbonamento. Annullalo nell\'App Store (Impostazioni dell\'iPhone > il tuo nome > Abbonamenti) o in Google Play (Play Store > Profilo > Pagamenti e abbonamenti).',
+    helpTitle: 'Aiuto',
+    help: 'Domande sui tuoi dati:',
+    privacy: 'Informativa sulla privacy',
+    busy: 'Eliminazione in corso...',
+    done: 'Il tuo account è stato eliminato. Grazie per esserti esercitato con noi.',
+    none: 'Non esiste un account Language Practice AI per questo accesso. Se hai usato un altro account Google o Apple, o il bot di Telegram, prova con quello.',
+    expired: 'La pagina è rimasta aperta troppo a lungo. Riprova.',
+    bad: 'Non è stato possibile verificare l\'accesso. Riprova.',
+    slow: 'Troppi tentativi. Attendi un\'ora e riprova.',
+    fail: 'Qualcosa è andato storto. Riprova più tardi.' },
+  el: { name: 'Ελληνικά',
+    title: 'Διαγραφή του λογαριασμού σας',
+    intro: 'Μπορείτε να διαγράψετε τον λογαριασμό σας στο Language Practice AI και τα δεδομένα του οποιαδήποτε στιγμή: την εφαρμογή για iPhone, την εφαρμογή για Android και το bot του Telegram @LanguagePracticeAIBot. Η διαγραφή γίνεται αμέσως και δεν αναιρείται.',
+    appTitle: 'Στην εφαρμογή ή στο bot',
+    app: 'Εφαρμογή για iPhone και Android: Account > Delete account. Bot του Telegram: στείλτε /deleteaccount.',
+    webTitle: 'Εδώ, χωρίς την εφαρμογή',
+    agree: 'Καταλαβαίνω ότι ο λογαριασμός μου, η πρόοδός μου και οι ρυθμίσεις μου θα διαγραφούν οριστικά.',
+    google: 'Διαγραφή με Google (εφαρμογή Android)',
+    apple: 'Διαγραφή με Apple (εφαρμογή iPhone)',
+    telegram: 'Διαγραφή στο Telegram (bot)',
+    safe: 'Για την προστασία σας, κανείς δεν μπορεί να διαγράψει τον λογαριασμό άλλου: συνδέεστε με τον λογαριασμό που χρησιμοποιήσατε στην εφαρμογή (Google ή Apple) και διαγράφεται μόνο αυτός. Για το bot του Telegram, το κουμπί ανοίγει το bot και σας ζητά επιβεβαίωση εκεί. Δεν βλέπουμε ποτέ τον κωδικό σας στο Google ή στην Apple.',
+    whatTitle: 'Τι διαγράφεται και τι διατηρείται',
+    what1: 'Διαγράφονται αμέσως: το προφίλ σας, τα μαθήματα, η πρόοδος, οι συνομιλίες, οι ρυθμίσεις, οι αναφορές και όλες οι συνδέσεις.',
+    what2: 'Διατηρούνται: μια ανώνυμη στατιστική εγγραφή χωρίς όνομα ή αναγνωριστικό λογαριασμού (ημέρες δημιουργίας και διαγραφής, γλώσσες, πόσο προχωρήσατε) και ένας μονόδρομος κωδικός της σύνδεσής σας με την ημερομηνία έναρξης της δωρεάν δοκιμής, ώστε ένας νέος λογαριασμός να μην ξεκινά δεύτερη δωρεάν δοκιμή. Τα στοιχεία πληρωμών μένουν στην Apple, στο Google ή στο Telegram.',
+    what3: 'Λεπτομέρειες: ενότητα 4 της πολιτικής απορρήτου.',
+    subTitle: 'Συνδρομές',
+    sub: 'Η διαγραφή του λογαριασμού δεν ακυρώνει τη συνδρομή. Ακυρώστε την στο App Store (Ρυθμίσεις του iPhone > το όνομά σας > Συνδρομές) ή στο Google Play (Play Store > Προφίλ > Πληρωμές και συνδρομές).',
+    helpTitle: 'Βοήθεια',
+    help: 'Ερωτήσεις για τα δεδομένα σας:',
+    privacy: 'Πολιτική απορρήτου',
+    busy: 'Διαγραφή...',
+    done: 'Ο λογαριασμός σας διαγράφηκε. Ευχαριστούμε που εξασκηθήκατε μαζί μας.',
+    none: 'Δεν υπάρχει λογαριασμός Language Practice AI για αυτή τη σύνδεση. Αν χρησιμοποιήσατε άλλο λογαριασμό Google ή Apple, ή το bot του Telegram, δοκιμάστε με αυτόν.',
+    expired: 'Η σελίδα έμεινε ανοιχτή πολύ ώρα. Δοκιμάστε ξανά.',
+    bad: 'Δεν ήταν δυνατός ο έλεγχος της σύνδεσης. Δοκιμάστε ξανά.',
+    slow: 'Πάρα πολλές προσπάθειες. Περιμένετε μία ώρα και δοκιμάστε ξανά.',
+    fail: 'Κάτι πήγε στραβά. Δοκιμάστε αργότερα.' },
+  zh: { name: '中文',
+    title: '删除您的账户',
+    intro: '您可以随时删除您的 Language Practice AI 账户及其数据：iPhone 应用、Android 应用以及 Telegram 机器人 @LanguagePracticeAIBot。删除立即生效，且无法撤销。',
+    appTitle: '在应用或机器人中',
+    app: 'iPhone 和 Android 应用：Account > Delete account。Telegram 机器人：发送 /deleteaccount。',
+    webTitle: '在这里，无需应用',
+    agree: '我明白我的账户、学习进度和设置将被永久删除。',
+    google: '使用 Google 删除（Android 应用）',
+    apple: '使用 Apple 删除（iPhone 应用）',
+    telegram: '在 Telegram 中删除（机器人）',
+    safe: '为了保护您，任何人都无法删除他人的账户：您需要使用在应用中使用的账户（Google 或 Apple）登录，只有该账户会被删除。对于 Telegram 机器人，按钮会打开机器人，并请您在那里确认。我们永远看不到您的 Google 或 Apple 密码。',
+    whatTitle: '会删除什么、保留什么',
+    what1: '立即删除：您的个人资料、课程、学习进度、对话、设置、报告以及所有登录会话。',
+    what2: '保留：一条不含姓名或账户标识符的匿名统计记录（创建和删除的日期、语言、学习到的位置），以及一个由您的登录生成的单向代码和免费试用的开始日期，以免新账户再次开始免费试用。付款记录保留在 Apple、Google 或 Telegram。',
+    what3: '详情：请参阅隐私政策第 4 节。',
+    subTitle: '订阅',
+    sub: '删除账户不会取消订阅。请在 App Store（iPhone 设置 > 您的姓名 > 订阅）或 Google Play（Play 商店 > 个人资料 > 付款和订阅）中取消。',
+    helpTitle: '帮助',
+    help: '关于您数据的问题：',
+    privacy: '隐私政策',
+    busy: '正在删除...',
+    done: '您的账户已删除。感谢您与我们一起练习。',
+    none: '此登录没有对应的 Language Practice AI 账户。如果您使用的是另一个 Google 或 Apple 账户，或 Telegram 机器人，请用那个账户再试。',
+    expired: '页面打开时间过长。请重试。',
+    bad: '无法验证登录。请重试。',
+    slow: '尝试次数过多。请等待一小时后再试。',
+    fail: '出了点问题。请稍后再试。' },
+};
+
+let lang = (navigator.language || 'en').slice(0, 2);
+const hash = location.hash.replace('#', '');
+if (T[hash]) lang = hash;
+if (!T[lang]) lang = 'en';
+const t = k => T[lang][k];
+
+function render() {
+  document.documentElement.lang = lang;
+  document.getElementById('main').dir = T[lang].rtl ? 'rtl' : 'ltr';
+  document.querySelectorAll('[data-t]').forEach(el => { el.textContent = t(el.dataset.t); });
+  document.getElementById('langs').innerHTML = Object.entries(T)
+    .map(([k, v]) => `<a href="#${k}" data-l="${k}" class="${k === lang ? 'on' : ''}">${v.name}</a>`).join(' · ');
+  document.querySelectorAll('#langs a').forEach(a => a.onclick = () => { lang = a.dataset.l; render(); setupGoogle(); });
+}
+
+function show(kind, key) {
+  const m = document.getElementById('msg');
+  m.className = kind; m.textContent = t(key);
+}
+
+async function api(action, body) {
+  const r = await fetch(`${API}/${action}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body || {}) });
+  let j = {}; try { j = await r.json(); } catch {}
+  return { status: r.status, body: j };
+}
+
+async function newNonce() {
+  const r = await api('account/web-nonce');
+  if (r.status === 429) throw 'slow';
+  if (r.status !== 200 || !r.body.nonce) throw 'fail';
+  return r.body.nonce;
+}
+
+async function sha256hex(s) {
+  const d = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s));
+  return [...new Uint8Array(d)].map(b => b.toString(16).padStart(2, '0')).join('');
+}
+
+async function remove(provider, token, nonce, code) {
+  show('ok', 'busy');
+  const r = await api('account/delete-web', { provider, token, nonce, code });
+  if (r.status === 200) { show('ok', 'done'); document.getElementById('buttons').setAttribute('aria-disabled', 'true'); document.getElementById('agree').disabled = true; return; }
+  show('err', r.status === 404 ? 'none' : r.status === 401 && r.body.error === 'expired' ? 'expired' : r.status === 401 ? 'bad' : r.status === 429 ? 'slow' : 'fail');
+  setupGoogle(); // a fresh nonce for the next try
+}
+
+// Google: the button is rendered with a fresh nonce; the ID token comes back in the callback.
+let googleNonce = null;
+async function setupGoogle() {
+  if (!window.google || !google.accounts || !google.accounts.id) return;
+  try { googleNonce = await newNonce(); } catch (e) { show('err', e === 'slow' ? 'slow' : 'fail'); return; }
+  google.accounts.id.initialize({
+    client_id: GOOGLE_CLIENT_ID, nonce: googleNonce, auto_select: false, cancel_on_tap_outside: true,
+    callback: resp => remove('google', resp.credential, googleNonce),
+  });
+  const box = document.getElementById('gbtn'); box.innerHTML = '';
+  google.accounts.id.renderButton(box, { type: 'standard', theme: 'outline', size: 'large', text: 'continue_with', width: 320, locale: lang });
+}
+window.onGoogleLibraryLoad = setupGoogle;
+
+// Apple: popup sign-in; Apple puts the SHA-256 of our nonce in the token (like the iPhone app).
+document.getElementById('abtn').onclick = async () => {
+  try {
+    const nonce = await newNonce();
+    AppleID.auth.init({ clientId: APPLE_SERVICES_ID, scope: '', redirectURI: RETURN_URL, nonce: await sha256hex(nonce), usePopup: true });
+    const resp = await AppleID.auth.signIn();
+    await remove('apple', resp.authorization.id_token, nonce, resp.authorization.code);
+  } catch (e) {
+    if (e && e.error === 'popup_closed_by_user') return;
+    show('err', e === 'slow' ? 'slow' : 'fail');
+  }
+};
+
+document.getElementById('agree').onchange = e => {
+  document.getElementById('buttons').setAttribute('aria-disabled', e.target.checked ? 'false' : 'true');
+};
+
+render();
+</script>
+<script src="https://accounts.google.com/gsi/client" async></script>
+<script src="https://appleid.cdn-apple.com/appleauth/static/jsapi/appleid/1/en_US/appleid.auth.js"></script>
+</body>
+</html>
