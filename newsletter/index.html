@@ -57,7 +57,7 @@
 
         <button type="submit"><i class="fa fa-envelope"></i>&nbsp; Subscribe</button>
         <p id="nl-msg" class="fine" style="display:none; font-weight:700;"></p>
-        <p class="fine">We'll send you a confirmation email first. We only use your email for this newsletter and never share it. Every email has an unsubscribe link.</p>
+        <p class="fine">We'll send you a confirmation email first (from ia@news.thinkersys.com; if it doesn't arrive, check your spam or promotions folder). We only use your email for this newsletter and never share it. Every email has an unsubscribe link.</p>
       </form>
     </div>
 
@@ -76,7 +76,7 @@
             msg.style.display = 'block';
             if (res.ok && (!res.j.status || res.j.status === 'success' || res.j.status === 'quarantined')) {
               msg.style.color = '#18a058';
-              msg.textContent = 'Almost done: check your inbox and confirm your subscription.';
+              msg.textContent = 'Almost done: check your inbox and confirm your subscription. If you don\'t see it in a minute, check your spam or promotions folder.';
               form.reset();
             } else {
               msg.style.color = '#c0392b';
