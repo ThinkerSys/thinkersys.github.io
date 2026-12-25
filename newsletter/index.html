@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>ThinkerSys AI Newsletter</title>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <meta name="description" content="A short summary of every new AI video by Sebastián Pilafis (ThinkerSys), in English or Spanish. No spam, unsubscribe anytime.">
+  <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,400,700|Montserrat:400,500,700" rel="stylesheet">
+  <link href="../lib/font-awesome/css/font-awesome.min.css" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: "Open Sans", sans-serif; color: #444; background: #f7f7f7; }
+    a { color: #18d26e; }
+    .top { background: #0b0b0b; padding: 18px 24px; }
+    .top a { color: #fff; text-decoration: none; font-family: Montserrat, sans-serif; font-size: 26px; font-weight: 700; display: inline-flex; align-items: center; gap: 10px; }
+    .top img { height: 34px; }
+    .wrap { max-width: 640px; margin: 0 auto; padding: 48px 24px 64px; }
+    h1 { font-family: Montserrat, sans-serif; color: #111; font-size: 34px; margin: 0 0 12px; }
+    .lead { font-size: 17px; line-height: 1.6; margin: 0 0 28px; }
+    .card { background: #fff; border-radius: 8px; box-shadow: 0 6px 24px rgba(0,0,0,0.08); padding: 28px; }
+    label { display: block; font-weight: 700; margin: 0 0 6px; color: #222; }
+    input[type=email], input[type=text] { width: 100%; padding: 12px 14px; font-size: 16px; border: 1px solid #ccc; border-radius: 6px; margin: 0 0 18px; }
+    .langs { display: flex; gap: 12px; margin: 0 0 22px; }
+    .langs label { font-weight: 400; display: flex; align-items: center; gap: 8px; border: 1px solid #ccc; border-radius: 6px; padding: 10px 16px; cursor: pointer; margin: 0; }
+    button { width: 100%; background: #18d26e; color: #fff; border: 0; border-radius: 50px; padding: 14px; font-size: 17px; font-weight: 700; cursor: pointer; }
+    .fine { font-size: 13px; color: #777; margin: 16px 0 0; line-height: 1.5; }
+    ul.what { padding-left: 20px; line-height: 1.8; margin: 0 0 28px; }
+    .back { display: inline-block; margin-top: 28px; }
+  </style>
+</head>
+<body>
+  <div class="top"><a href="../">ThinkerSys <img src="../img/ThinkersysLogo.png" alt=""></a></div>
+
+  <div class="wrap">
+    <h1>The ThinkerSys AI Newsletter</h1>
+    <p class="lead">Every time Sebastián Pilafis, ThinkerSys' founder, publishes a new video about AI, you get a short summary in your inbox: what happened, why it matters, and a link to watch the full video.</p>
+
+    <ul class="what">
+      <li>One email per new video, no more.</li>
+      <li>In English or Spanish, your choice.</li>
+      <li>No spam. Unsubscribe with one click, anytime.</li>
+    </ul>
+
+    <div class="card">
+      <form id="nl-form" action="https://app.kit.com/forms/10379721/subscriptions" method="post">
+        <label for="nl-name">First name (optional)</label>
+        <input type="text" id="nl-name" name="fields[first_name]" autocomplete="given-name">
+
+        <label for="nl-email">Email</label>
+        <input type="email" id="nl-email" name="email_address" required autocomplete="email" placeholder="you@company.com">
+
+        <label>Language</label>
+        <div class="langs">
+          <label><input type="radio" name="fields[language]" value="en" checked> English</label>
+          <label><input type="radio" name="fields[language]" value="es"> Español</label>
+        </div>
+
+        <button type="submit"><i class="fa fa-envelope"></i>&nbsp; Subscribe</button>
+        <p id="nl-msg" class="fine" style="display:none; font-weight:700;"></p>
+        <p class="fine">We'll send you a confirmation email first. We only use your email for this newsletter and never share it. Every email has an unsubscribe link.</p>
+      </form>
+    </div>
+
+    <a class="back" href="https://www.youtube.com/@SebastianPilafisIA" target="_blank" rel="noopener"><i class="fa fa-youtube-play"></i> Watch the videos on YouTube</a><br>
+    <a class="back" href="../" style="margin-top:10px;">&larr; Back to ThinkerSys</a>
+  </div>
+  <script>
+    (function () {
+      var form = document.getElementById('nl-form'), msg = document.getElementById('nl-msg'), btn = form.querySelector('button');
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        btn.disabled = true;
+        fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } })
+          .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, j: j }; }); })
+          .then(function (res) {
+            msg.style.display = 'block';
+            if (res.ok && (!res.j.status || res.j.status === 'success' || res.j.status === 'quarantined')) {
+              msg.style.color = '#18a058';
+              msg.textContent = 'Almost done: check your inbox and confirm your subscription.';
+              form.reset();
+            } else {
+              msg.style.color = '#c0392b';
+              msg.textContent = 'Something went wrong. Please try again in a minute.';
+              btn.disabled = false;
+            }
+          })
+          .catch(function () { form.submit(); });
+      });
+    })();
+  </script>
+</body>
+</html>
